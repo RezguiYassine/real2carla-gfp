@@ -42,7 +42,7 @@ gallery:
     differs: >-
       A garden wall of the CARLA town hides the lower part of the near-real view.
   - video: Video 124
-    title: A car sideswipes a motorcycle
+    title: A motorcycle sideswipes a car
     collision: side_to_side
     download: true
   - video: Video 58
