@@ -6,16 +6,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Real2CARLA-GFP: real accidents rebuilt in CARLA</title>
-  <meta name="description" content="Real2CARLA-GFP turns an uncalibrated CCTV recording of a traffic accident into a CARLA simulation that can be replayed, filmed from any viewpoint and changed.">
+  <title>Real2CARLA++: real accidents rebuilt in CARLA</title>
+  <meta name="description" content="Real2CARLA++ turns an uncalibrated, static video of a real traffic accident into an executable CARLA scenario, which a user can replay, film from other viewpoints, and change.">
   <meta name="author" content="Yassine Rezgui, Abdelmajid Khelil, Andrea Schiederer, Mohamed Nebil Dellaji, Sahar Jemai, Daniel Laurin Eichhorn, Jonas Rullert, Bchira Ben Mabrouk">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Real2CARLA-GFP: Reconstructing Real Traffic Accidents in CARLA from Uncalibrated CCTV Video">
-  <meta property="og:description" content="Real2CARLA-GFP turns an uncalibrated CCTV recording of a traffic accident into a CARLA simulation that can be replayed, filmed from any viewpoint and changed.">
+  <meta property="og:title" content="Real2CARLA++: Reconstructing Real-World Traffic Accidents as Executable CARLA Scenarios from Uncalibrated Static Monocular Video">
+  <meta property="og:description" content="Real2CARLA++ turns an uncalibrated, static video of a real traffic accident into an executable CARLA scenario, which a user can replay, film from other viewpoints, and change.">
   <meta property="og:url" content="https://rezguiyassine.github.io/real2carla-gfp/">
   <meta property="og:image" content="https://rezguiyassine.github.io/real2carla-gfp/static/images/social_preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="citation_title" content="Real2CARLA-GFP: Reconstructing Real Traffic Accidents in CARLA from Uncalibrated CCTV Video">
+  <meta name="citation_title" content="Real2CARLA++: Reconstructing Real-World Traffic Accidents as Executable CARLA Scenarios from Uncalibrated Static Monocular Video">
   <meta name="citation_author" content="Yassine Rezgui">
   <meta name="citation_author" content="Abdelmajid Khelil">
   <meta name="citation_author" content="Andrea Schiederer">
@@ -37,7 +37,7 @@
 <section class="hero">
   <div class="hero-body">
     <div class="container is-max-desktop has-text-centered">
-      <h1 class="title is-2 publication-title">Real2CARLA-GFP: Reconstructing Real Traffic Accidents in CARLA from Uncalibrated CCTV Video</h1>
+      <h1 class="title is-2 publication-title">Real2CARLA++: Reconstructing Real-World Traffic Accidents as Executable CARLA Scenarios from Uncalibrated Static Monocular Video</h1>
       <div class="is-size-5 publication-authors">
         <span class="author-block">Yassine Rezgui<sup>1</sup>,</span>
         <span class="author-block">Abdelmajid Khelil<sup>1</sup>,</span>
@@ -54,7 +54,7 @@
         <span class="author-block"><sup>3</sup>Higher Institute of Applied Sciences and Technology of Mateur, Tunisia</span>
       </div>
       <div class="publication-links">
-        <span class="button is-dark is-rounded is-static-link" title="under review"><span>Paper <small>(under review)</small></span></span>
+        <span class="button is-dark is-rounded is-static-link" title="link after publication"><span>Paper <small>(link after publication)</small></span></span>
         <span class="button is-dark is-rounded is-static-link" title="released with the paper"><span>Code <small>(released with the paper)</small></span></span>
         <a class="button is-dark is-rounded" href="#downloads"><span>Data</span></a>
         <a class="button is-dark is-rounded" href="#bibtex"><span>BibTeX</span></a>
@@ -70,7 +70,7 @@
       <figure class="screen r43 real-top">
         <video class="master" muted playsinline preload="auto" poster="static/videos/video-201/real.jpg"
                src="static/videos/video-201/real.mp4"></video>
-        <figcaption>real CCTV clip</figcaption>
+        <figcaption>real video</figcaption>
       </figure>
       <div class="grid-row">
         <figure class="screen r43">
@@ -132,10 +132,11 @@
     <p class="caption">All seven clips run from 4 s before to 3 s after first contact (t = 0) and play in step. In the
       top view each vehicle carries its box, its whole path (faint) and the part already driven (solid); the panel
       gives the gap between the two bodies and the time to collision at the current closing speed. Speeds and gaps
-      are those of the simulation, whose absolute scale follows the estimated camera height.</p>
+      are those of the simulation, whose absolute scale follows the camera height.</p>
     <p class="meta">
   <strong>Video 201</strong> · car – car · front to side
-  · tier: lane (2–4 m) · predicted position error 2.4 m · CARLA Town03
+  · CARLA Town03 · tier: lane (2–4 m) · predicted position error 3.4 m
+  · camera height 10.8 m (estimated)
 </p>
 <p class="meta legend">
 vehicle 1 (car, track 3435) · vehicle 2 (car, track 3457)  — the ego and LiDAR views are mounted on these
@@ -150,25 +151,50 @@ vehicle 1 (car, track 3435) · vehicle 2 (car, track 3457)  — the ego and LiDA
   <div class="container is-max-desktop">
     <h2 class="title is-3">In three sentences</h2>
     <div class="content summary">
-<p>Real2CARLA-GFP turns an uncalibrated CCTV recording of a traffic accident into a CARLA simulation that can be replayed, filmed from any viewpoint and changed.</p><p>From a single frame it recovers the camera pose and maps every tracked road user to metres on the road, without clicked points or a site map: a median error of 3.26 m in simulation and 2.15 m on real roadside cameras.</p><p>A scenario that a person confirms then constrains the scene, the motion and a physics collision solver. Over six review iterations on 76 CADP videos, the reconstructions a reviewer rated good rose from 37 to 66.</p>    </div>
+<p>Real2CARLA++ turns an uncalibrated, static video of a real traffic accident into an executable CARLA scenario, which a user can replay, film from other viewpoints, and change.</p><p>From one frame and without clicked points, a Geometry-First Projection (GFP) maps the trajectories to meters, with a median error of 2.15 m within 40 m of real roadside cameras.</p><p>A scenario that a person confirms then guides the reconstruction, and a physics solver reproduces the stated impact; six development iterations with a human on the loop raised the share of reconstructions rated good from about half to 87 % on 76 CADP videos.</p>    </div>
     <figure class="pipeline">
       <img src="static/images/pipeline.png" alt="The pipeline: perception (tracking and correction), geometry (camera pose from one frame, ground projection) and event reconstruction (scenario, scene, collision solver, render)" loading="lazy">
-      <figcaption>Perception extracts and repairs the trajectories; the geometry-first projection (GFP) maps them to metres from one frame, without clicks or a site map; the event stage rebuilds the accident in CARLA, checked by a gate and a person.</figcaption>
+      <figcaption>Perception extracts and repairs the trajectories; the Geometry-First Projection (GFP) maps them to meters from one frame; the event stage rebuilds the accident in CARLA under a scenario that a person confirms.</figcaption>
     </figure>
     <details class="abstract">
       <summary>Full abstract</summary>
-      <p>Rebuilding a real traffic accident as an executable simulation requires identity-consistent trajectories, a metric ground mapping, and a collision that happens as it did. Real2CARLA-GFP is a trajectory-centric pipeline that turns uncalibrated CCTV recordings of accidents into CARLA scenarios, and this article measures each of its stages. Four multi-object trackers on real accident footage reach similar accuracy, and none keeps both colliding road users under one identity in most videos, which justifies interactive correction. Exact ground truth from 1,113 simulated scenes overturns two choices of our conference pipeline: a Jacobian correction raises the localization error of a clicked homography from 1.03 to 41.77 m, and support-vector regression estimates speed about four times more accurately than a statistical ensemble. Clicked correspondences are fragile and, on a stand-in simulator road, do not exist. A geometry-first projection therefore recovers the camera pose from one frame and derives the homography in closed form. Without clicks or a site map, it places vehicles within 40 m of the camera with a median error of 3.26 m in simulation, as accurately as four clicks on a metric map of the true site, and of 2.15 m on real roadside cameras. A scenario that a person confirms then constrains scene choice, motion, and a physics collision solver. Over six review iterations on 76 CADP videos, the reconstructions that a human reviewer rated good rose from 37 to 66, and an automatic scorecard agreed with the reviewer on 95.3 % of its judged verdicts.</p>
+      <p>Vehicle manufacturers, insurers, law enforcement agencies, and other stakeholders need accident data with telemetry, such as positions, velocities, and distances of the traffic participants. Real accident data remains scarce, and publicly available accident videos lack the camera calibration that telemetry requires. Reconstruction methods feed real accident videos into a driving simulator, and each recorded accident yields various synthetic runs with telemetry. The utility of a reconstruction, however, depends on the spatial accuracy of the trajectories, which related methods insufficiently address. This article presents Real2CARLA++, which reconstructs real traffic accidents from uncalibrated static monocular video as executable CARLA scenarios and addresses three shortcomings of our previous work, Real2CARLA and Real2CARLA+. First, a benchmark of 1,113 simulated scenes supplies the missing ground truth. One pixel of click noise raises the median error of four clicked points from 0.1 to 3.5 m, and the Jacobian correction of Real2CARLA+ errs by 25 m. Second, a Geometry-First Projection (GFP) recovers the camera pose from one frame without clicks. Within 40 m of real roadside cameras, GFP places vehicles with meter-level accuracy, whereas depth-based placement errs five to ten times more. Third, a scenario that a person confirms guides the reconstruction, and a physics solver reproduces the stated impact. Six development iterations with a human on the loop raised the share of reconstructions rated good from about half to 87 % on 76 CADP videos. Four trackers keep both involved participants under one identity in at most 15 % of videos, so interactive correction remains necessary.</p>
     </details>
+  </div>
+</section>
+
+<section class="section" id="reading">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">What the reconstructions show, and what they do not</h2>
+    <div class="content">
+      <ul>
+        <li><strong>Look-alike roads.</strong> The CADP dataset does not record where the accidents happened. Each
+          accident therefore runs on a CARLA road with a similar layout. Buildings, signs, and curbs differ from the
+          real site, and a note names larger differences.</li>
+        <li><strong>Position error and tier.</strong> The real videos have no ground truth. The article predicts the
+          position error from the errors of the camera pose, with an error of 10 % for the camera height. The tier
+          says what the result supports: metric (≤ 2 m), lane (2–4 m), or topological (4–8 m), that is, only which
+          roads the vehicles take and what happens. No accident on this page reaches the metric tier.</li>
+        <li><strong>Camera height.</strong> The height sets the scale of the distances and speeds. In some scenes a
+          person chose the height. The other scenes use the height of an earlier version of the height cue, which read
+          the vehicle headings from the clicked points of Real2CARLA+. The corrected cue in the article lowers the
+          height by a median of 11 %.</li>
+        <li><strong>Measured and simulated motion.</strong> The reconstruction changes the measured motion, for
+          example to follow the lanes of the CARLA road or to reach the contact that the scenario states. The plots
+          under each accident of the gallery show both motions.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="section" id="gallery">
   <div class="container is-max-widescreen">
     <h2 class="title is-3">Gallery</h2>
-    <p class="intro">Nine accidents a reviewer rated good in the last iteration. The real clip plays on the left; choose the
+    <p class="intro">Nine of the 66 reconstructions that the reviewer, the first author, rated good at iteration 6.
+      The real clip plays on the left; choose the
       reconstructed view on the right. Both clips run from 4 s before to 3 s after first contact (t = 0) and stay in step
       while playing and scrubbing. <em>Ego</em> is a forward camera at the front of a crash vehicle's roof, <em>LiDAR</em> a 64-channel
-      scanner on its roof, drawn from behind and above and coloured by object class (yellow: vehicles, red: people,
+      scanner on its roof, drawn from behind and above and colored by object class (yellow: vehicles, red: people,
       purple: road).</p>
     <div class="filters buttons" role="group" aria-label="Filter by collision type">
       <button class="button is-small filter is-selected" type="button" data-filter="all">all</button>
@@ -187,7 +213,7 @@ vehicle 1 (car, track 3435) · vehicle 2 (car, track 3457)  — the ego and LiDA
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-108/real.jpg"
              src="static/videos/video-108/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-108/near_real.jpg"
@@ -233,7 +259,8 @@ vehicle 1 (car, track 3435) · vehicle 2 (car, track 3457)  — the ego and LiDA
 
       <p class="meta">
   <strong>Video 108</strong> · bus – car · front to side
-  · tier: metric (≤ 2 m) · predicted position error 1.9 m · CARLA Town03
+  · CARLA Town03 · tier: lane (2–4 m) · predicted position error 2.3 m
+  · camera height 8.2 m (estimated)
 · left-hand traffic, simulated mirrored and flipped back</p>
 <p class="meta legend">
 vehicle 1 (bus, track 1621) · vehicle 2 (car, track 1670)  — the ego and LiDAR views are mounted on these
@@ -246,8 +273,8 @@ vehicle 1 (bus, track 1621) · vehicle 2 (car, track 1670)  — the ego and LiDA
           <div class="plot plot-speed" aria-label="Speed over time"></div>
         </div>
         <p class="caption">Line: the motion the simulation drives, including the history before each vehicle was
-          seen. Dots: positions and speeds GFP measured from the video. Absolute distances and speeds scale with the
-          estimated camera height (metric (≤ 2 m)).</p>
+          seen. Dots: positions and speeds GFP measured from the video. Where line and dots differ, the reconstruction
+          changed the measured motion. Absolute distances and speeds scale with the camera height.</p>
       </details>
       <p class="download"><a href="static/data/video-108.zip" download>⤓
         Download the scene (0.1 MB): scenario, trajectories, solver plan, CARLA recorder log</a></p>
@@ -261,7 +288,7 @@ vehicle 1 (bus, track 1621) · vehicle 2 (car, track 1670)  — the ego and LiDA
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-114/real.jpg"
              src="static/videos/video-114/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-114/near_real.jpg"
@@ -307,8 +334,10 @@ vehicle 1 (bus, track 1621) · vehicle 2 (car, track 1670)  — the ego and LiDA
 
       <p class="meta">
   <strong>Video 114</strong> · car – car · front to side
-  · tier: lane (2–4 m) · predicted position error 2.7 m · CARLA Town03
+  · CARLA Town03 · tier: topological (4–8 m) · predicted position error 5.6 m
+  · camera height 10.4 m (a person chose the height)
 </p>
+<p class="meta"><strong>What differs:</strong> The accident happens at night next to a standing bus. The reconstruction runs in daylight and lacks the bus.</p>
 <p class="meta legend">
 vehicle 1 (car, track 4427) · vehicle 2 (car, track 4449)  — the ego and LiDAR views are mounted on these
 </p>
@@ -320,8 +349,8 @@ vehicle 1 (car, track 4427) · vehicle 2 (car, track 4449)  — the ego and LiDA
           <div class="plot plot-speed" aria-label="Speed over time"></div>
         </div>
         <p class="caption">Line: the motion the simulation drives, including the history before each vehicle was
-          seen. Dots: positions and speeds GFP measured from the video. Absolute distances and speeds scale with the
-          estimated camera height (lane (2–4 m)).</p>
+          seen. Dots: positions and speeds GFP measured from the video. Where line and dots differ, the reconstruction
+          changed the measured motion. Absolute distances and speeds scale with the camera height.</p>
       </details>
       <p class="download"><a href="static/data/video-114.zip" download>⤓
         Download the scene (0.1 MB): scenario, trajectories, solver plan, CARLA recorder log</a></p>
@@ -335,7 +364,7 @@ vehicle 1 (car, track 4427) · vehicle 2 (car, track 4449)  — the ego and LiDA
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-127/real.jpg"
              src="static/videos/video-127/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-127/near_real.jpg"
@@ -381,7 +410,8 @@ vehicle 1 (car, track 4427) · vehicle 2 (car, track 4449)  — the ego and LiDA
 
       <p class="meta">
   <strong>Video 127</strong> · car – motorcycle · front to side
-  · tier: lane (2–4 m) · predicted position error 3.1 m · CARLA Town03
+  · CARLA Town03 · tier: topological (4–8 m) · predicted position error 4.3 m
+  · camera height 14.2 m (a person chose the height)
 </p>
 <p class="meta legend">
 vehicle 1 (car, track 4108) · vehicle 2 (motorcycle, track 4116)  — the ego and LiDAR views are mounted on these
@@ -394,8 +424,8 @@ vehicle 1 (car, track 4108) · vehicle 2 (motorcycle, track 4116)  — the ego a
           <div class="plot plot-speed" aria-label="Speed over time"></div>
         </div>
         <p class="caption">Line: the motion the simulation drives, including the history before each vehicle was
-          seen. Dots: positions and speeds GFP measured from the video. Absolute distances and speeds scale with the
-          estimated camera height (lane (2–4 m)).</p>
+          seen. Dots: positions and speeds GFP measured from the video. Where line and dots differ, the reconstruction
+          changed the measured motion. Absolute distances and speeds scale with the camera height.</p>
       </details>
       <p class="download"><a href="static/data/video-127.zip" download>⤓
         Download the scene (0.1 MB): scenario, trajectories, solver plan, CARLA recorder log</a></p>
@@ -409,7 +439,7 @@ vehicle 1 (car, track 4108) · vehicle 2 (motorcycle, track 4116)  — the ego a
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-30/real.jpg"
              src="static/videos/video-30/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-30/near_real.jpg"
@@ -455,7 +485,8 @@ vehicle 1 (car, track 4108) · vehicle 2 (motorcycle, track 4116)  — the ego a
 
       <p class="meta">
   <strong>Video 30</strong> · car – car · head-on
-  · tier: metric (≤ 2 m) · predicted position error 1.8 m · CARLA Town05
+  · CARLA Town05 · tier: lane (2–4 m) · predicted position error 2.1 m
+  · camera height 9.2 m (estimated)
 </p>
 <p class="meta legend">
 vehicle 1 (car, track 27919) · vehicle 2 (car, track 27949)  — the ego and LiDAR views are mounted on these
@@ -468,8 +499,8 @@ vehicle 1 (car, track 27919) · vehicle 2 (car, track 27949)  — the ego and Li
           <div class="plot plot-speed" aria-label="Speed over time"></div>
         </div>
         <p class="caption">Line: the motion the simulation drives, including the history before each vehicle was
-          seen. Dots: positions and speeds GFP measured from the video. Absolute distances and speeds scale with the
-          estimated camera height (metric (≤ 2 m)).</p>
+          seen. Dots: positions and speeds GFP measured from the video. Where line and dots differ, the reconstruction
+          changed the measured motion. Absolute distances and speeds scale with the camera height.</p>
       </details>
       <p class="download"><a href="static/data/video-30.zip" download>⤓
         Download the scene (0.1 MB): scenario, trajectories, solver plan, CARLA recorder log</a></p>
@@ -483,7 +514,7 @@ vehicle 1 (car, track 27919) · vehicle 2 (car, track 27949)  — the ego and Li
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-103/real.jpg"
              src="static/videos/video-103/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-103/near_real.jpg"
@@ -529,8 +560,10 @@ vehicle 1 (car, track 27919) · vehicle 2 (car, track 27949)  — the ego and Li
 
       <p class="meta">
   <strong>Video 103</strong> · van – motorcycle · head-on
-  · tier: metric (≤ 2 m) · predicted position error 1.6 m · CARLA Town04
+  · CARLA Town04 · tier: lane (2–4 m) · predicted position error 2.7 m
+  · camera height 4.1 m (a person chose the height)
 </p>
+<p class="meta"><strong>What differs:</strong> A garden wall of the CARLA town hides the lower part of the near-real view.</p>
 <p class="meta legend">
 vehicle 1 (van, track 635) · vehicle 2 (motorcycle, track 661)  — the ego and LiDAR views are mounted on these
 </p>
@@ -542,8 +575,8 @@ vehicle 1 (van, track 635) · vehicle 2 (motorcycle, track 661)  — the ego and
           <div class="plot plot-speed" aria-label="Speed over time"></div>
         </div>
         <p class="caption">Line: the motion the simulation drives, including the history before each vehicle was
-          seen. Dots: positions and speeds GFP measured from the video. Absolute distances and speeds scale with the
-          estimated camera height (metric (≤ 2 m)).</p>
+          seen. Dots: positions and speeds GFP measured from the video. Where line and dots differ, the reconstruction
+          changed the measured motion. Absolute distances and speeds scale with the camera height.</p>
       </details>
       <p class="download"><a href="static/data/video-103.zip" download>⤓
         Download the scene (0.1 MB): scenario, trajectories, solver plan, CARLA recorder log</a></p>
@@ -557,7 +590,7 @@ vehicle 1 (van, track 635) · vehicle 2 (motorcycle, track 661)  — the ego and
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-124/real.jpg"
              src="static/videos/video-124/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-124/near_real.jpg"
@@ -603,7 +636,8 @@ vehicle 1 (van, track 635) · vehicle 2 (motorcycle, track 661)  — the ego and
 
       <p class="meta">
   <strong>Video 124</strong> · car – motorcycle · sideswipe
-  · tier: metric (≤ 2 m) · predicted position error 1.8 m · CARLA Town03
+  · CARLA Town03 · tier: lane (2–4 m) · predicted position error 3.4 m
+  · camera height 6.0 m (a person chose the height)
 </p>
 <p class="meta legend">
 vehicle 1 (car, track 19369) · vehicle 2 (motorcycle, track 19412)  — the ego and LiDAR views are mounted on these
@@ -616,8 +650,8 @@ vehicle 1 (car, track 19369) · vehicle 2 (motorcycle, track 19412)  — the ego
           <div class="plot plot-speed" aria-label="Speed over time"></div>
         </div>
         <p class="caption">Line: the motion the simulation drives, including the history before each vehicle was
-          seen. Dots: positions and speeds GFP measured from the video. Absolute distances and speeds scale with the
-          estimated camera height (metric (≤ 2 m)).</p>
+          seen. Dots: positions and speeds GFP measured from the video. Where line and dots differ, the reconstruction
+          changed the measured motion. Absolute distances and speeds scale with the camera height.</p>
       </details>
       <p class="download"><a href="static/data/video-124.zip" download>⤓
         Download the scene (0.6 MB): scenario, trajectories, solver plan, CARLA recorder log</a></p>
@@ -631,7 +665,7 @@ vehicle 1 (car, track 19369) · vehicle 2 (motorcycle, track 19412)  — the ego
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-58/real.jpg"
              src="static/videos/video-58/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-58/near_real.jpg"
@@ -677,8 +711,10 @@ vehicle 1 (car, track 19369) · vehicle 2 (motorcycle, track 19412)  — the ego
 
       <p class="meta">
   <strong>Video 58</strong> · car – truck · sideswipe
-  · tier: lane (2–4 m) · predicted position error 2.1 m · CARLA Town10HD
+  · CARLA Town10HD · tier: lane (2–4 m) · predicted position error 2.9 m
+  · camera height 10.4 m (estimated)
 · left-hand traffic, simulated mirrored and flipped back</p>
+<p class="meta"><strong>What differs:</strong> The real junction is crowded. The reconstruction leaves out most of the surrounding traffic.</p>
 <p class="meta legend">
 vehicle 1 (car, track 7985) · vehicle 2 (truck, track 8052)  — the ego and LiDAR views are mounted on these
 </p>
@@ -690,8 +726,8 @@ vehicle 1 (car, track 7985) · vehicle 2 (truck, track 8052)  — the ego and Li
           <div class="plot plot-speed" aria-label="Speed over time"></div>
         </div>
         <p class="caption">Line: the motion the simulation drives, including the history before each vehicle was
-          seen. Dots: positions and speeds GFP measured from the video. Absolute distances and speeds scale with the
-          estimated camera height (lane (2–4 m)).</p>
+          seen. Dots: positions and speeds GFP measured from the video. Where line and dots differ, the reconstruction
+          changed the measured motion. Absolute distances and speeds scale with the camera height.</p>
       </details>
       <p class="download"><a href="static/data/video-58.zip" download>⤓
         Download the scene (0.1 MB): scenario, trajectories, solver plan, CARLA recorder log</a></p>
@@ -705,7 +741,7 @@ vehicle 1 (car, track 7985) · vehicle 2 (truck, track 8052)  — the ego and Li
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-160/real.jpg"
              src="static/videos/video-160/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-160/near_real.jpg"
@@ -751,8 +787,10 @@ vehicle 1 (car, track 7985) · vehicle 2 (truck, track 8052)  — the ego and Li
 
       <p class="meta">
   <strong>Video 160</strong> · car – car · rear-end
-  · tier: metric (≤ 2 m) · predicted position error 1.8 m · CARLA Town03
+  · CARLA Town03 · tier: lane (2–4 m) · predicted position error 3.5 m
+  · camera height 8.4 m (a person chose the height)
 </p>
+<p class="meta"><strong>What differs:</strong> The real road passes a tram crossing. The CARLA road is straight and wider, so two pedestrians stand on the roadway instead of beside the tracks.</p>
 <p class="meta legend">
 vehicle 1 (car, track 21965) · vehicle 2 (car, track 22030)  — the ego and LiDAR views are mounted on these
 </p>
@@ -764,22 +802,22 @@ vehicle 1 (car, track 21965) · vehicle 2 (car, track 22030)  — the ego and Li
           <div class="plot plot-speed" aria-label="Speed over time"></div>
         </div>
         <p class="caption">Line: the motion the simulation drives, including the history before each vehicle was
-          seen. Dots: positions and speeds GFP measured from the video. Absolute distances and speeds scale with the
-          estimated camera height (metric (≤ 2 m)).</p>
+          seen. Dots: positions and speeds GFP measured from the video. Where line and dots differ, the reconstruction
+          changed the measured motion. Absolute distances and speeds scale with the camera height.</p>
       </details>
       <p class="download"><a href="static/data/video-160.zip" download>⤓
         Download the scene (3.2 MB): scenario, trajectories, solver plan, CARLA recorder log</a></p>
     </article>
     <article class="card-acc" id="video-152" data-collision="front_to_rear"
              data-users="car – car">
-      <h3 class="title is-5">Rear-end collision on a narrow street</h3>
+      <h3 class="title is-5">Rear-end collision on a multi-lane road</h3>
       <div class="player" data-window="-4.0,3.0"
      data-real="-1.6,2.2">
   <div class="screens">
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-152/real.jpg"
              src="static/videos/video-152/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-152/near_real.jpg"
@@ -825,8 +863,10 @@ vehicle 1 (car, track 21965) · vehicle 2 (car, track 22030)  — the ego and Li
 
       <p class="meta">
   <strong>Video 152</strong> · car – car · rear-end
-  · tier: lane (2–4 m) · predicted position error 2.2 m · CARLA Town02
+  · CARLA Town02 · tier: lane (2–4 m) · predicted position error 3.0 m
+  · camera height 7.2 m (estimated)
 </p>
+<p class="meta"><strong>What differs:</strong> The real road has several lanes in one direction. The CARLA road is a narrow town street with one lane in each direction.</p>
 <p class="meta legend">
 vehicle 1 (car, track 24412) · vehicle 2 (car, track 24413)  — the ego and LiDAR views are mounted on these
 </p>
@@ -838,8 +878,8 @@ vehicle 1 (car, track 24412) · vehicle 2 (car, track 24413)  — the ego and Li
           <div class="plot plot-speed" aria-label="Speed over time"></div>
         </div>
         <p class="caption">Line: the motion the simulation drives, including the history before each vehicle was
-          seen. Dots: positions and speeds GFP measured from the video. Absolute distances and speeds scale with the
-          estimated camera height (lane (2–4 m)).</p>
+          seen. Dots: positions and speeds GFP measured from the video. Where line and dots differ, the reconstruction
+          changed the measured motion. Absolute distances and speeds scale with the camera height.</p>
       </details>
       <p class="download"><a href="static/data/video-152.zip" download>⤓
         Download the scene (0.1 MB): scenario, trajectories, solver plan, CARLA recorder log</a></p>
@@ -849,16 +889,16 @@ vehicle 1 (car, track 24412) · vehicle 2 (car, track 24413)  — the ego and Li
 
 <section class="section" id="history">
   <div class="container is-max-widescreen">
-    <h2 class="title is-3">Six iterations of one accident (Video 160)</h2>
-    <p class="intro">Each review iteration turned the reviewer's comments into scenario fields or pipeline fixes and
-      rendered every video again. Over the 76 videos, the reconstructions rated good rose from 37 to 66. Choose an
-      iteration to see this accident as it was rendered then, next to the real clip.</p>
-    <div class="player" data-window="-4.0,3.0" data-real="-3.604,3.0">
+    <h2 class="title is-3">Six iterations of one accident (Video 201)</h2>
+    <p class="intro">Each iteration turned the reviewer's comments into scenario fields or pipeline fixes and
+      rendered the 76 videos again. The same 76 videos served for development and for evaluation, and the reconstructions
+      rated good rose from 37 to 66. At iteration 1, the impact tips one car over. At iteration 2, the left-turning car arrives from the wrong side. The reviewer rated iterations 3, 5, and 6 good.</p>
+    <div class="player" data-window="-4.0,3.0" data-real="-4.0,3.0">
       <div class="screens">
         <figure class="screen">
-          <video class="master" muted playsinline preload="none" poster="static/videos/video-160/real.jpg"
-                 src="static/videos/video-160/real.mp4"></video>
-          <figcaption>real CCTV clip</figcaption>
+          <video class="master" muted playsinline preload="none" poster="static/videos/video-201/real.jpg"
+                 src="static/videos/video-201/real.mp4"></video>
+          <figcaption>real video</figcaption>
         </figure>
         <figure class="screen">
           <video class="slave" muted playsinline preload="none" poster="static/videos/history/it6.jpg"
@@ -870,18 +910,18 @@ vehicle 1 (car, track 24412) · vehicle 2 (car, track 24413)  — the ego and Li
         <button class="button is-small view-btn status-needs_work" type="button"
                 data-src="static/videos/history/it1.mp4" data-poster="static/videos/history/it1.jpg"
                 data-label="iteration 1: needs work">v1 · needs work</button>
-        <button class="button is-small view-btn status-good" type="button"
+        <button class="button is-small view-btn status-needs_work" type="button"
                 data-src="static/videos/history/it2.mp4" data-poster="static/videos/history/it2.jpg"
-                data-label="iteration 2: good">v2 · good</button>
+                data-label="iteration 2: needs work">v2 · needs work</button>
         <button class="button is-small view-btn status-good" type="button"
                 data-src="static/videos/history/it3.mp4" data-poster="static/videos/history/it3.jpg"
                 data-label="iteration 3: good">v3 · good</button>
         <button class="button is-small view-btn status-none" type="button"
                 data-src="static/videos/history/it4.mp4" data-poster="static/videos/history/it4.jpg"
                 data-label="iteration 4: not rated">v4 · not rated</button>
-        <button class="button is-small view-btn status-needs_work" type="button"
+        <button class="button is-small view-btn status-good" type="button"
                 data-src="static/videos/history/it5.mp4" data-poster="static/videos/history/it5.jpg"
-                data-label="iteration 5: needs work">v5 · needs work</button>
+                data-label="iteration 5: good">v5 · good</button>
         <button class="button is-small view-btn status-good is-selected" type="button"
                 data-src="static/videos/history/it6.mp4" data-poster="static/videos/history/it6.jpg"
                 data-label="iteration 6: good">v6 · good</button>
@@ -901,15 +941,15 @@ vehicle 1 (car, track 24412) · vehicle 2 (car, track 24413)  — the ego and Li
 </div>
 
     </div>
-    <p class="caption">Iteration 4 was rendered but rated for one video only, so it has no rating here.</p>
+    <p class="caption">The reviewer did not rate iteration 4.</p>
   </div>
 </section>
 
 <section class="section" id="failures">
   <div class="container is-max-widescreen">
     <h2 class="title is-3">Where it fails</h2>
-    <p class="intro">Ten of the 76 reconstructions were still rated <em>needs work</em> after six iterations. Three of
-      them, with the reason.</p>
+    <p class="intro">Ten of the 76 reconstructions still <em>need work</em> after iteration 6. Three of them, with the
+      reason.</p>
     <article class="card-acc failure" id="video-144">
       <h3 class="title is-5">A car, a pedestrian, and a car the tracker missed</h3>
       <p class="reason"><span aria-hidden="true">⚠</span> The tracker missed the car that arrives from the left, strikes car 20837 and is pushed towards the pedestrian. Without it no car-to-car contact can be planned, so only the near miss with the pedestrian is rendered.</p>
@@ -919,7 +959,7 @@ vehicle 1 (car, track 24412) · vehicle 2 (car, track 24413)  — the ego and Li
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-144/real.jpg"
              src="static/videos/video-144/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-144/near_real.jpg"
@@ -959,7 +999,8 @@ vehicle 1 (car, track 24412) · vehicle 2 (car, track 24413)  — the ego and Li
 
       <p class="meta">
   <strong>Video 144</strong> · car – person · other
-  · tier: lane (2–4 m) · predicted position error 3.6 m · CARLA Town04
+  · CARLA Town04 · tier: topological (4–8 m) · predicted position error 8.0 m
+  · camera height 9.6 m (a person chose the height)
 </p>
 <p class="meta legend">
 vehicle 1 (car, track 20837)  — the ego and LiDAR views are mounted on these
@@ -975,7 +1016,7 @@ vehicle 1 (car, track 20837)  — the ego and LiDAR views are mounted on these
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-41/real.jpg"
              src="static/videos/video-41/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-41/near_real.jpg"
@@ -1021,7 +1062,8 @@ vehicle 1 (car, track 20837)  — the ego and LiDAR views are mounted on these
 
       <p class="meta">
   <strong>Video 41</strong> · car – car · head-on
-  · tier: lane (2–4 m) · predicted position error 2.8 m · CARLA Town03
+  · CARLA Town03 · tier: topological (4–8 m) · predicted position error 4.6 m
+  · camera height 9.0 m (a person chose the height)
 </p>
 <p class="meta legend">
 vehicle 1 (car, track 13751) · vehicle 2 (car, track 13798)  — the ego and LiDAR views are mounted on these
@@ -1037,7 +1079,7 @@ vehicle 1 (car, track 13751) · vehicle 2 (car, track 13798)  — the ego and Li
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/video-155/real.jpg"
              src="static/videos/video-155/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/video-155/near_real.jpg"
@@ -1083,7 +1125,8 @@ vehicle 1 (car, track 13751) · vehicle 2 (car, track 13798)  — the ego and Li
 
       <p class="meta">
   <strong>Video 155</strong> · car – car · front to side
-  · tier: lane (2–4 m) · predicted position error 2.3 m · CARLA Town05
+  · CARLA Town05 · tier: lane (2–4 m) · predicted position error 3.7 m
+  · camera height 7.9 m (estimated)
 </p>
 <p class="meta legend">
 vehicle 1 (car, track 4062) · vehicle 2 (car, track 4069)  — the ego and LiDAR views are mounted on these
@@ -1141,8 +1184,8 @@ vehicle 1 (car, track 4062) · vehicle 2 (car, track 4069)  — the ego and LiDA
   <div class="container is-max-desktop">
     <h2 class="title is-3">Previous work</h2>
     <ul class="prior">
-      <li><strong>Real2CARLA: Bridging Real and Synthetic Domains for Traffic Accident Simulation</strong>, IEEE ADACIS, 2025.</li>
-      <li><strong>Real2CARLA+: Geometry-Aware Traffic Accident Reconstruction in CARLA from Uncalibrated Real Accident Videos</strong>, under review, 2025.</li>
+      <li><a href="https://doi.org/10.1109/ADACIS65663.2025.11436875"><strong>Real2CARLA: Bridging Real and Synthetic Domains for Traffic Accident Simulation</strong></a>, IEEE ADACIS, 2025.</li>
+      <li><a href="https://doi.org/10.1109/AVSS69871.2026.11814902"><strong>Real2CARLA+: Geometry-Aware Traffic Accident Reconstruction in CARLA from Uncalibrated Real Accident Videos</strong></a>, IEEE AVSS, 2026.</li>
     </ul>
   </div>
 </section>
@@ -1152,14 +1195,14 @@ vehicle 1 (car, track 4062) · vehicle 2 (car, track 4069)  — the ego and LiDA
     <h2 class="title is-3">BibTeX</h2>
     <div class="bibtex-wrap">
       <button class="button is-small copy-bibtex" type="button">Copy</button>
-      <pre><code id="bibtex-code">@misc{rezgui2026real2carlagfp,
+      <pre><code id="bibtex-code">@misc{rezgui2026real2carlapp,
   author = {Yassine Rezgui and Abdelmajid Khelil and Andrea Schiederer and
             Mohamed Nebil Dellaji and Sahar Jemai and Daniel Laurin Eichhorn and
             Jonas Rullert and Bchira Ben Mabrouk},
-  title  = {{Real2CARLA-GFP}: Reconstructing Real Traffic Accidents in {CARLA}
-            from Uncalibrated {CCTV} Video},
+  title  = {{Real2CARLA++}: Reconstructing Real-World Traffic Accidents as
+            Executable {CARLA} Scenarios from Uncalibrated Static Monocular Video},
   year   = {2026},
-  note   = {Under review}
+  note   = {Manuscript}
 }</code></pre>
     </div>
   </div>
@@ -1167,12 +1210,13 @@ vehicle 1 (car, track 4062) · vehicle 2 (car, track 4069)  — the ego and LiDA
 
 <footer class="footer">
   <div class="container is-max-desktop content has-text-centered">
-    <p>The real clips come from the CADP dataset and are shown unchanged for research. To have a clip removed, please
-      <a href="https://github.com/RezguiYassine/real2carla-gfp/issues">open an issue</a>.</p>
+    <p>The real clips come from the CADP dataset. The rights to these clips stay with their owners, and the license
+      below does not cover them. To have a clip removed, please <a href="https://github.com/RezguiYassine/real2carla-gfp/issues">open an issue</a>.</p>
     <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic
       Project Page Template</a>, which was adopted from the <a href="https://nerfies.github.io">Nerfies</a> project page.
-      This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-      Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+      The text, the code, and the CARLA clips of this page are licensed under a <a rel="license"
+      href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International
+      License</a>, and the scene downloads under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
 </footer>
 </body>

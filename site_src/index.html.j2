@@ -8,7 +8,7 @@
     <figure class="screen">
       <video class="master" muted playsinline preload="none" poster="static/videos/{{ a.slug }}/real.jpg"
              src="static/videos/{{ a.slug }}/real.mp4"></video>
-      <figcaption>real CCTV clip</figcaption>
+      <figcaption>real video</figcaption>
     </figure>
     <figure class="screen">
       <video class="slave" muted playsinline preload="none" poster="static/videos/{{ a.slug }}/{{ a.views[0] }}.jpg"
@@ -46,9 +46,13 @@
 {% macro meta(card) %}
 <p class="meta">
   <strong>{{ card.acc.video }}</strong> · {{ card.road_users }} · {{ card.collision_label }}
-  · tier: {{ card.tier }} · predicted position error {{ card.uncertainty_m }} m · CARLA {{ card.town }}
+  · CARLA {{ card.town }} · tier: {{ card.tier }} · predicted position error {{ card.position_error_m }} m
+  · camera height {{ card.height_m }} m ({{ card.height_source }})
   {% if card.mirrored %}· left-hand traffic, simulated mirrored and flipped back{% endif %}
 </p>
+{% if card.acc.differs %}
+<p class="meta"><strong>What differs:</strong> {{ card.acc.differs }}</p>
+{% endif %}
 {% if card.vehicles %}
 <p class="meta legend">
   {% for v in card.vehicles %}vehicle {{ v.n }} ({{ v.class }}, track {{ v.id }}){% if not loop.last %} · {% endif %}{% endfor %}
@@ -128,7 +132,7 @@
       <figure class="screen r43 real-top">
         <video class="master" muted playsinline preload="auto" poster="static/videos/{{ h.slug }}/real.jpg"
                src="static/videos/{{ h.slug }}/real.mp4"></video>
-        <figcaption>real CCTV clip</figcaption>
+        <figcaption>real video</figcaption>
       </figure>
       <div class="grid-row">
         {{ cell("near_real", "near-real camera: the CARLA scene from the real camera's pose", "r43") }}
@@ -147,7 +151,7 @@
     <p class="caption">All seven clips run from 4 s before to 3 s after first contact (t = 0) and play in step. In the
       top view each vehicle carries its box, its whole path (faint) and the part already driven (solid); the panel
       gives the gap between the two bodies and the time to collision at the current closing speed. Speeds and gaps
-      are those of the simulation, whose absolute scale follows the estimated camera height.</p>
+      are those of the simulation, whose absolute scale follows the camera height.</p>
     {{ meta(hero) }}
     {% if hero.zip_name %}
     <p class="download"><a href="static/data/{{ hero.zip_name }}" download>⤓
@@ -164,7 +168,7 @@
     </div>
     <figure class="pipeline">
       <img src="static/images/pipeline.png" alt="The pipeline: perception (tracking and correction), geometry (camera pose from one frame, ground projection) and event reconstruction (scenario, scene, collision solver, render)" loading="lazy">
-      <figcaption>Perception extracts and repairs the trajectories; the geometry-first projection (GFP) maps them to metres from one frame, without clicks or a site map; the event stage rebuilds the accident in CARLA, checked by a gate and a person.</figcaption>
+      <figcaption>Perception extracts and repairs the trajectories; the Geometry-First Projection (GFP) maps them to meters from one frame; the event stage rebuilds the accident in CARLA under a scenario that a person confirms.</figcaption>
     </figure>
     <details class="abstract">
       <summary>Full abstract</summary>
@@ -173,13 +177,38 @@
   </div>
 </section>
 
+<section class="section" id="reading">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">What the reconstructions show, and what they do not</h2>
+    <div class="content">
+      <ul>
+        <li><strong>Look-alike roads.</strong> The CADP dataset does not record where the accidents happened. Each
+          accident therefore runs on a CARLA road with a similar layout. Buildings, signs, and curbs differ from the
+          real site, and a note names larger differences.</li>
+        <li><strong>Position error and tier.</strong> The real videos have no ground truth. The article predicts the
+          position error from the errors of the camera pose, with an error of 10 % for the camera height. The tier
+          says what the result supports: metric (≤ 2 m), lane (2–4 m), or topological (4–8 m), that is, only which
+          roads the vehicles take and what happens. No accident on this page reaches the metric tier.</li>
+        <li><strong>Camera height.</strong> The height sets the scale of the distances and speeds. In some scenes a
+          person chose the height. The other scenes use the height of an earlier version of the height cue, which read
+          the vehicle headings from the clicked points of Real2CARLA+. The corrected cue in the article lowers the
+          height by a median of 11 %.</li>
+        <li><strong>Measured and simulated motion.</strong> The reconstruction changes the measured motion, for
+          example to follow the lanes of the CARLA road or to reach the contact that the scenario states. The plots
+          under each accident of the gallery show both motions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="gallery">
   <div class="container is-max-widescreen">
     <h2 class="title is-3">Gallery</h2>
-    <p class="intro">Nine accidents a reviewer rated good in the last iteration. The real clip plays on the left; choose the
+    <p class="intro">Nine of the 66 reconstructions that the reviewer, the first author, rated good at iteration 6.
+      The real clip plays on the left; choose the
       reconstructed view on the right. Both clips run from 4 s before to 3 s after first contact (t = 0) and stay in step
       while playing and scrubbing. <em>Ego</em> is a forward camera at the front of a crash vehicle's roof, <em>LiDAR</em> a 64-channel
-      scanner on its roof, drawn from behind and above and coloured by object class (yellow: vehicles, red: people,
+      scanner on its roof, drawn from behind and above and colored by object class (yellow: vehicles, red: people,
       purple: road).</p>
     <div class="filters buttons" role="group" aria-label="Filter by collision type">
       <button class="button is-small filter is-selected" type="button" data-filter="all">all</button>
@@ -201,8 +230,8 @@
           <div class="plot plot-speed" aria-label="Speed over time"></div>
         </div>
         <p class="caption">Line: the motion the simulation drives, including the history before each vehicle was
-          seen. Dots: positions and speeds GFP measured from the video. Absolute distances and speeds scale with the
-          estimated camera height ({{ card.tier }}).</p>
+          seen. Dots: positions and speeds GFP measured from the video. Where line and dots differ, the reconstruction
+          changed the measured motion. Absolute distances and speeds scale with the camera height.</p>
       </details>
       {% if card.zip_name %}
       <p class="download"><a href="static/data/{{ card.zip_name }}" download>⤓
@@ -216,15 +245,15 @@
 <section class="section" id="history">
   <div class="container is-max-widescreen">
     <h2 class="title is-3">Six iterations of one accident ({{ history_video }})</h2>
-    <p class="intro">Each review iteration turned the reviewer's comments into scenario fields or pipeline fixes and
-      rendered every video again. Over the 76 videos, the reconstructions rated good rose from 37 to 66. Choose an
-      iteration to see this accident as it was rendered then, next to the real clip.</p>
+    <p class="intro">Each iteration turned the reviewer's comments into scenario fields or pipeline fixes and
+      rendered the 76 videos again. The same 76 videos served for development and for evaluation, and the reconstructions
+      rated good rose from 37 to 66. {{ history_note }}</p>
     <div class="player" data-window="{{ history_window[0] }},{{ history_window[1] }}" data-real="{{ history_span.real_from_s }},{{ history_span.real_to_s }}">
       <div class="screens">
         <figure class="screen">
           <video class="master" muted playsinline preload="none" poster="static/videos/{{ history_slug }}/real.jpg"
                  src="static/videos/{{ history_slug }}/real.mp4"></video>
-          <figcaption>real CCTV clip</figcaption>
+          <figcaption>real video</figcaption>
         </figure>
         <figure class="screen">
           {% set last = history|last %}
@@ -242,15 +271,15 @@
       </div>
       {{ controls() }}
     </div>
-    <p class="caption">Iteration 4 was rendered but rated for one video only, so it has no rating here.</p>
+    <p class="caption">The reviewer did not rate iteration 4.</p>
   </div>
 </section>
 
 <section class="section" id="failures">
   <div class="container is-max-widescreen">
     <h2 class="title is-3">Where it fails</h2>
-    <p class="intro">Ten of the 76 reconstructions were still rated <em>needs work</em> after six iterations. Three of
-      them, with the reason.</p>
+    <p class="intro">Ten of the 76 reconstructions still <em>need work</em> after iteration 6. Three of them, with the
+      reason.</p>
     {% for card in failures %}
     <article class="card-acc failure" id="{{ card.acc.slug }}">
       <h3 class="title is-5">{{ card.acc.title }}</h3>
@@ -286,7 +315,7 @@
     <h2 class="title is-3">Previous work</h2>
     <ul class="prior">
       {% for p in site.prior_work %}
-      <li><strong>{{ p.title }}</strong>, {{ p.venue }}, {{ p.year }}.</li>
+      <li><a href="{{ p.url }}"><strong>{{ p.title }}</strong></a>, {{ p.venue }}, {{ p.year }}.</li>
       {% endfor %}
     </ul>
   </div>
@@ -304,12 +333,13 @@
 
 <footer class="footer">
   <div class="container is-max-desktop content has-text-centered">
-    <p>The real clips come from the CADP dataset and are shown unchanged for research. To have a clip removed, please
-      <a href="{{ site.takedown }}">open an issue</a>.</p>
+    <p>The real clips come from the CADP dataset. The rights to these clips stay with their owners, and the license
+      below does not cover them. To have a clip removed, please <a href="{{ site.takedown }}">open an issue</a>.</p>
     <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic
       Project Page Template</a>, which was adopted from the <a href="https://nerfies.github.io">Nerfies</a> project page.
-      This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-      Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+      The text, the code, and the CARLA clips of this page are licensed under a <a rel="license"
+      href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International
+      License</a>, and the scene downloads under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
 </footer>
 </body>

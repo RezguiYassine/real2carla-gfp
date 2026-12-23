@@ -1,7 +1,7 @@
 [project]
 name = "real2carla-gfp-site"
 version = "1.0.0"
-description = "Companion website of the Real2CARLA-GFP paper: build tools"
+description = "Companion website of the Real2CARLA++ article: build tools"
 requires-python = ">=3.11"
 dependencies = [
     "jinja2>=3.1",

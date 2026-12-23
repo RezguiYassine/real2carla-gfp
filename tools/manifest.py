@@ -33,6 +33,7 @@ class Accident(_Frozen):
     window_s: tuple[float, float] = (-4.0, 3.0)
     download: bool = False
     reason: str | None = None
+    differs: str | None = None      # what the CARLA scene visibly lacks or changes
     # top view with the crash pair's boxes, paths, speeds, gap and time to
     # collision drawn on it (tools/overlay_top_view.py)
     overlay: bool = False
@@ -45,6 +46,7 @@ class Accident(_Frozen):
 class History(_Frozen):
     video: str = Field(pattern=r"^Video \d+$")
     iterations: tuple[int, ...]
+    note: str
     window_s: tuple[float, float] = (-4.0, 3.0)
 
 
@@ -74,6 +76,7 @@ class PriorWork(_Frozen):
     title: str
     venue: str
     year: int
+    url: str
 
 
 class Site(_Frozen):

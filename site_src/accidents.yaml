@@ -5,6 +5,7 @@
 # window_s:  clip around first contact, t = 0
 # role:      hero (top of the page, all views at once), gallery (rated good in
 #            iteration 6) or failure (still needs work)
+# differs:   what the CARLA scene visibly lacks or changes against the real clip
 # overlay:   top view with boxes, paths, speeds, gap and time to collision
 
 hero:
@@ -23,6 +24,9 @@ gallery:
     title: Two cars meet at a junction
     collision: front_to_side
     download: true
+    differs: >-
+      The accident happens at night next to a standing bus. The reconstruction
+      runs in daylight and lacks the bus.
   - video: Video 127
     title: A car turns into a motorcycle
     collision: front_to_side
@@ -35,6 +39,8 @@ gallery:
     title: A van and a motorcycle collide head-on
     collision: front_to_front
     download: true
+    differs: >-
+      A garden wall of the CARLA town hides the lower part of the near-real view.
   - video: Video 124
     title: A car sideswipes a motorcycle
     collision: side_to_side
@@ -43,14 +49,23 @@ gallery:
     title: A truck sideswipes a car
     collision: side_to_side
     download: true
+    differs: >-
+      The real junction is crowded. The reconstruction leaves out most of the
+      surrounding traffic.
   - video: Video 160
     title: Rear-end collision in traffic
     collision: front_to_rear
     download: true
+    differs: >-
+      The real road passes a tram crossing. The CARLA road is straight and wider,
+      so two pedestrians stand on the roadway instead of beside the tracks.
   - video: Video 152
-    title: Rear-end collision on a narrow street
+    title: Rear-end collision on a multi-lane road
     collision: front_to_rear
     download: true
+    differs: >-
+      The real road has several lanes in one direction. The CARLA road is a
+      narrow town street with one lane in each direction.
 
 failures:
   - video: Video 144
@@ -79,6 +94,10 @@ failures:
       with the striking and struck vehicles swapped.
 
 history:
-  video: Video 160
+  video: Video 201
   # Iteration 4 was rendered but rated for one video only; it has no status.
   iterations: [1, 2, 3, 4, 5, 6]
+  note: >-
+    At iteration 1, the impact tips one car over. At iteration 2, the
+    left-turning car arrives from the wrong side. The reviewer rated
+    iterations 3, 5, and 6 good.

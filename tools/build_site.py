@@ -14,6 +14,11 @@ and writes
     static/data/<slug>.json    paths and speeds for the plots
     static/data/<slug>.zip     the scene download (gallery accidents with download: true)
 
+site_src/position_error.csv holds the predicted position error and tier the
+article reports for each video. The fields of the same name in
+reconstruction.json assume a smaller camera-height error, so the page does not
+show them.
+
 Every entry is checked first: the collision type must equal the scenario's,
 and every clip encode_clips.py should have written must exist with the same
 frame count. A failed check stops the build.
@@ -37,6 +42,7 @@ from manifest import COLLISION_LABEL, Accident, Manifest, load_manifest, load_si
 
 ROOT = Path(__file__).resolve().parent.parent
 TIER_LABEL = {"metric": "metric (≤ 2 m)", "lane": "lane (2–4 m)", "topological": "topological (4–8 m)"}
+HEIGHT_LABEL = {"chosen": "a person chose the height", "pipeline": "estimated"}
 VIEW_LABEL = {"near_real": "near-real", "top_view": "top view", "ego1": "ego 1", "ego2": "ego 2",
               "lidar1": "LiDAR 1", "lidar2": "LiDAR 2"}
 VEHICLE_COLOUR = ("#e0a800", "#c000c0")     # plot colours of vehicle 1 and 2
@@ -50,7 +56,9 @@ class Card:
     road_users: str
     collision_label: str
     tier: str
-    uncertainty_m: float
+    position_error_m: float
+    height_m: float
+    height_source: str
     town: str
     mirrored: bool
     vehicles: tuple[dict, ...]
@@ -105,10 +113,10 @@ def plot_data(acc: Accident, res: Path, render: dict) -> dict:
     return {"video": acc.video, "window_s": list(acc.window_s), "road_users": out}
 
 
-ZIP_README = """# {video}: Real2CARLA-GFP scene
+ZIP_README = """# {video}: Real2CARLA++ scene
 
-A reconstruction of one real accident from the CADP videos, as Real2CARLA-GFP
-produced it for the paper (review iteration 6, rated {status}). Time 0 is the
+A reconstruction of one real accident from the CADP videos, as Real2CARLA++
+produced it for the article (review iteration 6, rated {status}). Time 0 is the
 first contact. CARLA version: 0.9.16. Map: {town}.{mirror}
 
 ## Files
@@ -118,13 +126,16 @@ first contact. CARLA version: 0.9.16. Map: {town}.{mirror}
   striker, struck side, where), traffic. Values marked `unknown` were left to
   the pipeline's defaults.
 - `reconstruction.json`: what GFP estimated from one frame of the video.
-  `pose`: pitch_deg, roll_deg, fov_deg, height_m of the real camera.
-  `capability_tier` and `position_uncertainty_m`: GFP's own estimate of its
-  position error. `collision.frame`: the contact frame in the real clip.
+  `pose`: pitch_deg, roll_deg, fov_deg, height_m of the real camera
+  (`height_source`: `pipeline` for the estimate, `chosen` if a person chose
+  the height). `capability_tier` and `position_uncertainty_m` assume a camera
+  height error of 3.1 %. The article assumes 10 % and corrects the height. The
+  predicted error of this video is then {error} m, tier {tier}.
+  `collision.frame`: the contact frame in the real clip.
   `camera`: the near-real CARLA camera.
 - `vehicle_<id>.csv`: the trajectory GFP measured for each crash-pair road
   user. Columns: `t_s` (s, 0 = contact), `frame` (real-video frame),
-  `x_m, y_m, z_m` (CARLA world metres), `heading_deg`, `speed_ms` (m/s),
+  `x_m, y_m, z_m` (CARLA world meters), `heading_deg`, `speed_ms` (m/s),
   `s_to_collision_m` (distance along the path to the contact point).
 - `agents.csv`: every road user the simulation drives over [-8 s, +6 s],
   including traffic and the history invented before the vehicle was seen.
@@ -141,8 +152,8 @@ first contact. CARLA version: 0.9.16. Map: {town}.{mirror}
       client.replay_file("/absolute/path/recording.log", 0, 0, 0)
 
   Scale caveat: absolute distances and speeds depend on the estimated camera
-  height and are uncertain by tens of percent; the lane, manoeuvre, event
-  order and collision geometry are the reliable parts.
+  height and are uncertain by tens of percent. Lanes, maneuvers, arrival sides,
+  and the order of events do not depend on the height.
 
 License of the scene files: CC BY 4.0. The real video is from the CADP
 dataset and is not included.
@@ -150,7 +161,7 @@ dataset and is not included.
 
 
 def build_zip(acc: Accident, res: Path, render_dir: Path, out: Path, status: str, town: str,
-              mirrored: bool) -> Path:
+              mirrored: bool, error_m: float, tier: str) -> Path:
     z = out / f"{acc.slug}.zip"
     rec_dir = res / "reconstructions" / acc.video
     files = {
@@ -174,7 +185,8 @@ def build_zip(acc: Accident, res: Path, render_dir: Path, out: Path, status: str
         # dated like its newest input, so an unchanged scene rebuilds byte for byte
         newest = time.localtime(max(f.stat().st_mtime for f in files.values()))[:6]
         zf.writestr(zipfile.ZipInfo(f"{folder}/README.md", date_time=newest),
-                    ZIP_README.format(video=acc.video, status=status, town=town, mirror=mirror),
+                    ZIP_README.format(video=acc.video, status=status, town=town, mirror=mirror,
+                                      error=error_m, tier=tier),
                     compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     return z
 
@@ -184,7 +196,7 @@ def latest_status(feedback: dict, video: str, iteration: int) -> str | None:
 
 
 def make_card(acc: Accident, res: Path, render_dir: Path, data: Path, spans: dict, feedback: dict,
-              current: int) -> Card:
+              current: int, errors: pd.DataFrame) -> Card:
     scenario = json.loads((res / "scenarios" / f"{acc.video}.json").read_text())
     if scenario["collision"]["type"] != acc.collision:
         raise SystemExit(f"{acc.video}: manifest says {acc.collision}, scenario says "
@@ -196,14 +208,19 @@ def make_card(acc: Accident, res: Path, render_dir: Path, data: Path, spans: dic
     if status != want:
         raise SystemExit(f"{acc.video}: iteration {current} status is {status}, the manifest lists it as {want}")
     town = rec["map"].removesuffix("_Opt")
+    if acc.video not in errors.index:
+        raise SystemExit(f"{acc.video}: no row in site_src/position_error.csv")
+    tier = TIER_LABEL[errors.at[acc.video, "tier"]]
+    error_m = round(float(errors.at[acc.video, "pos_err_m"]), 1)
     (data / f"{acc.slug}.json").write_text(json.dumps(plot_data(acc, res, render), separators=(",", ":"), allow_nan=False))
-    z = build_zip(acc, res, render_dir, data, STATUS_LABEL[status], town, bool(rec.get("mirrored"))) \
+    z = build_zip(acc, res, render_dir, data, STATUS_LABEL[status], town, bool(rec.get("mirrored")),
+                  error_m, tier) \
         if acc.download else None
     users = involved(render)
     return Card(acc=acc, road_users=" – ".join(c for _, c in users),
                 collision_label=COLLISION_LABEL[acc.collision],
-                tier=TIER_LABEL.get(rec.get("capability_tier"), str(rec.get("capability_tier"))),
-                uncertainty_m=round(float(rec.get("position_uncertainty_m") or 0.0), 1), town=town,
+                tier=tier, position_error_m=error_m, height_m=round(float(rec["pose"]["height_m"]), 1),
+                height_source=HEIGHT_LABEL[rec["pose"]["height_source"]], town=town,
                 mirrored=bool(rec.get("mirrored")),
                 vehicles=tuple({"n": k + 1, "id": tid, "class": cls}
                                for k, (tid, cls) in enumerate(u for u in users if u[1] != "person")),
@@ -228,13 +245,14 @@ def main() -> None:
     spans = json.loads((ROOT / "site_src/real_spans.json").read_text())
     feedback = json.loads((res / "video_review/feedback.json").read_text())
     current = int((res / "sim_videos/ITERATION").read_text())
+    errors = pd.read_csv(ROOT / "site_src/position_error.csv").set_index("video")
     videos, data = ROOT / "static/videos", ROOT / "static/data"
     data.mkdir(parents=True, exist_ok=True)
     for acc in man.accidents:
         check_clips(acc, videos)
-    hero = make_card(man.hero, res, args.render, data, spans, feedback, current)
-    gallery = [make_card(a, res, args.render, data, spans, feedback, current) for a in man.gallery]
-    failures = [make_card(a, res, args.render, data, spans, feedback, current) for a in man.failures]
+    hero = make_card(man.hero, res, args.render, data, spans, feedback, current, errors)
+    gallery = [make_card(a, res, args.render, data, spans, feedback, current, errors) for a in man.gallery]
+    failures = [make_card(a, res, args.render, data, spans, feedback, current, errors) for a in man.failures]
     hist_dir = videos / "history"
     for it in man.history.iterations:
         if not (hist_dir / f"it{it}.mp4").exists():
@@ -244,7 +262,7 @@ def main() -> None:
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     html = env.get_template("index.html.j2").render(
         site=site, hero=hero, gallery=gallery, failures=failures, history=history_cards(man, feedback),
-        history_video=man.history.video, history_slug=history_slug, history_window=man.history.window_s,
+        history_video=man.history.video, history_slug=history_slug, history_window=man.history.window_s, history_note=man.history.note,
         history_span=spans[man.history.video], view_label=VIEW_LABEL,
         collisions=sorted({c.acc.collision for c in gallery}, key=list(COLLISION_LABEL).index),
         collision_label=COLLISION_LABEL)
