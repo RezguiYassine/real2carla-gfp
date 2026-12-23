@@ -46,7 +46,7 @@ gallery:
     collision: side_to_side
     download: true
   - video: Video 58
-    title: A truck sideswipes a car
+    title: A car sideswipes a truck
     collision: side_to_side
     download: true
     differs: >-
